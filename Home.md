@@ -14,7 +14,7 @@ _For leveraging [Mollie Connect](https://docs.mollie.com/oauth/overview) (advanc
 ## Supported versions
 
 Even though go offers full backwards compatibility, this library will only be concerned about the versions tested and
-declared inside the [main workflow](./../.github/workflows/main.yml) file.
+declared inside the [main workflow](./.github/workflows/main.yml) file.
 
 | Version | Supported          |
 | ------- | ------------------ |
