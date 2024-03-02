@@ -1,5 +1,7 @@
 # Examples for Payment resource operations
 
+## Create a new payment
+
 ```go
 package main
 
@@ -48,6 +50,8 @@ func createPayment() mollie.CreatePayment {
 }
 
 ```
+
+## Update an existing payment
 
 ```go
 package main
