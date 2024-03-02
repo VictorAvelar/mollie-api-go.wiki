@@ -1,4 +1,4 @@
-# Create a new payment
+# Examples for Payment resource operations
 
 ```go
 package main
@@ -47,4 +47,43 @@ func createPayment() mollie.CreatePayment {
  }
 }
 
+```
+
+```go
+package main
+
+import (
+ "context"
+ "log"
+
+ "github.com/VictorAvelar/mollie-api-go/v4/mollie"
+)
+
+func main() {
+ config := mollie.NewAPITestingConfig(true)
+
+ client, err := mollie.NewClient(nil, config)
+ if err != nil {
+  log.Fatal(err)
+ }
+
+ ctx := context.Background()
+
+ // Example id from an existing payment.
+ response, payment, err := client.Payments.Update(ctx, "tr_example", updatePayment())
+ if err != nil {
+  log.Fatal(err)
+ }
+
+ log.Println(response.Body)
+ log.Println(payment)
+}
+
+func updatePayment() mollie.UpdatePayment {
+ return mollie.UpdatePayment{
+  Description:                     "Updated example payment with new payment method.",
+  RestrictPaymentMethodsToCountry: "NL",
+  Method:                          mollie.GiftCard,
+ }
+}
 ```
