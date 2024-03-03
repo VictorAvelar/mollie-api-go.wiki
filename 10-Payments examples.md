@@ -91,3 +91,74 @@ func updatePayment() mollie.UpdatePayment {
  }
 }
 ```
+
+## Cancel a payment
+
+```go
+package main
+
+import (
+ "context"
+ "log"
+
+ "github.com/VictorAvelar/mollie-api-go/v4/mollie"
+)
+
+func main() {
+ config := mollie.NewAPITestingConfig(true)
+
+ client, err := mollie.NewClient(nil, config)
+ if err != nil {
+  log.Fatal(err)
+ }
+
+ ctx := context.Background()
+
+ // Example id from an existing payment.
+ response, payment, err := client.Payments.Cancel(ctx, "tr_example")
+ if err != nil {
+  log.Fatal(err)
+ }
+
+ log.Println(response.Body)
+ log.Println(payment)
+}
+```
+
+## List payments
+
+```go
+package main
+
+import (
+ "context"
+ "log"
+
+ "github.com/VictorAvelar/mollie-api-go/v4/mollie"
+)
+
+func main() {
+ config := mollie.NewAPITestingConfig(true)
+
+ client, err := mollie.NewClient(nil, config)
+ if err != nil {
+  log.Fatal(err)
+ }
+
+ ctx := context.Background()
+
+ response, payments, err := client.Payments.List(ctx, &mollie.ListPaymentOptions{
+  Embed:   []mollie.EmbedValue{mollie.EmbedCaptures},
+  Include: []mollie.IncludeValue{mollie.IncludeQrCode},
+ })
+ if err != nil {
+  log.Fatal(err)
+ }
+
+ log.Println(response.Body)
+
+ for _, payment := range payments.Embedded.Payments {
+  log.Println(payment)
+ }
+}
+```
