@@ -125,6 +125,8 @@ client.WithAuthenticationValue("your_custom_key")
 
 :information_source: The WithAuthenticationValue method plays a significant role in the testing suite of this library. It is extensively utilized to ensure effective and thorough testing of the library's functionalities and authentication mechanisms. By leveraging this method, test scenarios can be created and executed efficiently, validating the reliability and security of the library's authentication procedures.
 
+:information_source: The WithAuthenticationValue method is a useful alternative when environment variables cannot be used to set your API key. This might occur due to implementation constraints, permission limitations, or access level restrictions. See https://github.com/VictorAvelar/mollie-api-go/issues/387
+
 For detailed information and specific methods available for each resource, please refer to [Mollie's official API documentation](https://docs.mollie.com/).
 
 ### Identifying the Authentication Key Type (API Token vs. Organization Access Token)
